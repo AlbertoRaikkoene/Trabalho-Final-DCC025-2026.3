@@ -3,12 +3,11 @@ package Modelo;
 import Excecoes.SaldoInsuficienteException;
 
 public class Cliente extends Usuario{
-    private static int Contador_id = 1;
     private double saldo;
-    private String cpf;
+    private final String cpf;
 
     public Cliente(String nome, String email, String login, String senha, String cpf){
-        super(Contador_id++, nome, login, email, senha);
+        super(nome, login, email, senha);
         this.cpf = cpf;
     }
     public double getSaldo() {
