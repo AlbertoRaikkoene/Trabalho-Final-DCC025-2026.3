@@ -7,8 +7,8 @@ public class Cliente extends Usuario{
     private double saldo;
     private String cpf;
 
-    public Cliente(String nome, String email, String senha, String telefone, Endereco endereco, String cpf){
-        super(Contador_id++, nome, email, senha, telefone, endereco);
+    public Cliente(String nome, String email, String login, String senha, String cpf){
+        super(Contador_id++, nome, login, email, senha);
         this.cpf = cpf;
     }
     public double getSaldo() {

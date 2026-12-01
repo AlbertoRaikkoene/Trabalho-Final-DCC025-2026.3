@@ -6,19 +6,16 @@ public abstract class Usuario {
     private final int ID;
 
     private String nome;
-    private int CPF;
+    private String login;
     private String email;
     private String senha;
-    public String telefone;
-    private Endereco Endereco;
 
-    public Usuario(int id, String nome, String email, String senha, String telefone, Endereco endereco){
+    public Usuario(int id, String nome, String login, String email, String senha){
         this.ID = id;
         this.nome = nome;
+        this.login = login;
         this.email = email;
         this.senha = senha;
-        this.telefone = telefone;
-        this.Endereco = endereco;
     }
     public int getID(){
         return ID;

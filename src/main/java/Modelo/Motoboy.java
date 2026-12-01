@@ -8,8 +8,8 @@ public class Motoboy extends Usuario{
     private String cpf;
 
 
-    public Motoboy(String nome, String email, String senha, String telefone, Endereco endereco, String cpf){
-        super(Contador_id++, nome, email, senha, telefone, endereco);
+    public Motoboy(String nome, String login, String email, String senha, String cpf){
+        super(Contador_id++, nome, login, email, senha);
         this.cpf = cpf;
     }
 }
