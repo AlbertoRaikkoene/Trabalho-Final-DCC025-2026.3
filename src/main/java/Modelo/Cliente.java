@@ -6,7 +6,7 @@ public class Cliente extends Usuario{
     private double saldo;
     private final String cpf;
 
-    public Cliente(String nome, String email, String login, String senha, String cpf){
+    public Cliente(String nome, String login, String email, String senha, String cpf){
         super(nome, login, email, senha);
         this.cpf = cpf;
     }

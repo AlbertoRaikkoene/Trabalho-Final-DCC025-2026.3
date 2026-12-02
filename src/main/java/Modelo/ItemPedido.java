@@ -13,7 +13,7 @@ public class ItemPedido {
             throw new DadoInvalidoException("O item é obrigatório");
         }
         if (!item.isDisponivel()){
-            throw new PedidoInvalidoException("O item" + item.getNome() + "não esta disponível");
+            throw new PedidoInvalidoException("O item " + item.getNome() + " não esta disponível");
         }
         this.item = item;
         this.precoUnitario = item.getPreco();

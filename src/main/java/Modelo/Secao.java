@@ -1,9 +1,9 @@
 package Modelo;
 
 import Excecoes.DadoInvalidoException;
-import Excecoes.PedidoInvalidoException;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Secao {
@@ -23,7 +23,7 @@ public class Secao {
         this.nome = nome.trim();
     }
 
-    public List<Item> getItens() {return itens;}
+    public List<Item> getItens() {return Collections.unmodifiableList(itens);}
 
     public void addItem(Item item)throws DadoInvalidoException{
         if (item == null){
@@ -35,9 +35,9 @@ public class Secao {
         this.itens.add(item);
     }
 
-    public void removerItem(Item item)throws PedidoInvalidoException{
+    public void removerItem(Item item)throws DadoInvalidoException{
         if (!itens.contains(item)){
-            throw new PedidoInvalidoException("O item não pertence a esta seção");
+            throw new DadoInvalidoException("O item não pertence a esta seção");
         }
         itens.remove(item);
     }
