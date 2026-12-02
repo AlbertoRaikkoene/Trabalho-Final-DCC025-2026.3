@@ -6,7 +6,6 @@ import java.util.List;
 
 public class Restaurante extends Usuario implements Avaliavel{
     private final String cnpj;
-
     private final List<Avaliacao> avaliacoes = new ArrayList<Avaliacao>();
 
     @Override
