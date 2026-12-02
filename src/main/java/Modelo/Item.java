@@ -4,11 +4,11 @@ import Excecoes.DadoInvalidoException;
 
 public class Item {
 
-    private String nome;
-    private String descricao;
-    private double preco;
-    private boolean disponivel;
-    private boolean pratoDoDia;
+    private final String nome;
+    private final String descricao;
+    private final double preco;
+    private final boolean disponivel;
+    private final boolean pratoDoDia;
 
     public Item(String nome, String descricao, double preco,
                 boolean disponivel, boolean pratoDoDia)throws DadoInvalidoException {
