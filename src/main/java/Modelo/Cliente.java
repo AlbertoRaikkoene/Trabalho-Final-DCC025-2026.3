@@ -5,14 +5,14 @@ import Excecoes.SaldoInsuficienteException;
 public class Cliente extends Usuario{
     private double saldo;
     private final String cpf;
+    private Endereco endereco;
 
-    public Cliente(String nome, String login, String email, String senha, String cpf){
+    public Cliente(String nome, String login, String email, String senha, String cpf, Endereco endereco){
         super(nome, login, email, senha);
         this.cpf = cpf;
+        this.endereco = endereco;
     }
-    public double getSaldo() {
-        return saldo;
-    }
+
 
     public void Depositar(double valor){saldo = saldo + valor;}
 
@@ -27,5 +27,11 @@ public class Cliente extends Usuario{
         else {
             throw new SaldoInsuficienteException("ERRO CLIENTE.DEBITAR: Saldo inferior à operação");
         }
+    }
+
+    public Endereco getEndereco() { return endereco; }
+    public void setEndereco(Endereco endereco) { this.endereco = endereco; }
+    public double getSaldo() {
+        return saldo;
     }
 }

@@ -4,18 +4,15 @@ import java.lang.Math;
 public class Endereco {
     private int x;
     private int y;
+    private String descricao;
 
-    public Endereco(int x, int y) {
+    public Endereco(int x, int y, String desc) {
         this.x = x;
         this.y = y;
+        this.descricao = desc;
     }
-    public double calcular_distancia(Endereco z){
-        double diferenca_x = this.x - z.x;
-        double diferenca_y = this.y - z.y;
-
-        double soma_quadrado = Math.pow(diferenca_x, 2) + Math.pow(diferenca_y,2);
-        return Math.sqrt(soma_quadrado);
-
+    public int distanciaAte(Endereco z){
+        return Math.abs(this.x - z.x) + Math.abs(this.y - z.y);
     }
 
 }
