@@ -13,6 +13,10 @@ public class Cliente extends Usuario{
         this.endereco = endereco;
     }
 
+    @Override
+    public String getTipoUsuario(){
+        return "Cliente";
+    }
 
     public void Depositar(double valor){saldo = saldo + valor;}
 

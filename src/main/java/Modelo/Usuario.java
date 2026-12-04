@@ -21,4 +21,22 @@ public abstract class Usuario {
     public int getID(){
         return ID;
     }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public String getLogin() {
+        return login;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getSenha() {
+        return senha;
+    }
+
+    public abstract String getTipoUsuario();
 }

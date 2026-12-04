@@ -20,6 +20,11 @@ public class Motoboy extends Usuario implements Avaliavel{
         return Avaliacao.calcularMedia(avaliacoes);
     }
 
+    @Override
+    public String getTipoUsuario() {
+        return "Motoboy";
+    }
+
     public Motoboy(String nome, String login, String email, String senha, String cpf){
         super(nome, login, email, senha);
         this.cpf = cpf;

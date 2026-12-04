@@ -19,6 +19,11 @@ public class Restaurante extends Usuario implements Avaliavel{
         return Avaliacao.calcularMedia(avaliacoes);
     }
 
+    @Override
+    public String getTipoUsuario() {
+        return "Restaurante";
+    }
+
     public Restaurante(String nome, String login, String email, String senha, String cnpj, Endereco endereco){
         super(nome, login, email, senha);
         this.cnpj = cnpj;
