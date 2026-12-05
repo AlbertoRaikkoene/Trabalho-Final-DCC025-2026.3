@@ -1,8 +1,10 @@
 package Modelo;
 
 import Excecoes.DadoInvalidoException;
+import Excecoes.PedidoInvalidoException;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 
@@ -13,6 +15,7 @@ public class Restaurante extends Usuario implements Avaliavel{
     private String tipoComida;
     private boolean aberto;
     private final int limitePedidos;
+    private final List<Pedido> pedidosAndamento = new ArrayList<Pedido>();
 
     @Override
     public void receberAvaliacao(Avaliacao avaliacao){
@@ -54,24 +57,34 @@ public class Restaurante extends Usuario implements Avaliavel{
     }
 
     public Endereco getEndereco() {return endereco;}
-    public void setEndereco(Endereco endereco) {this.endereco = endereco;}
-
     public String getCnpj() {return cnpj; }
-
-    public List<Avaliacao> getAvaliacoes() {return avaliacoes;}
-
+    public List<Avaliacao> getAvaliacoes() {return Collections.unmodifiableList(avaliacoes);}
     public String getTipoComida() {return tipoComida;}
-
-    public boolean isAberto() {return aberto;}
-
     public int getLimitePedidos() {return limitePedidos;}
+    public boolean isAberto() {return aberto;}
+    public List<Pedido> getPedidosAndamento(){return Collections.unmodifiableList(pedidosAndamento);}
 
+    public void adicionarPedido(Pedido pedido)throws PedidoInvalidoException {
+        if (!isAbertoParaPedidos()){
+            throw new PedidoInvalidoException("O restaurante não está recebendo " +
+                    "mais pedidos ou não esta em funcionamento");
+        }
+        pedidosAndamento.add(pedido);
+    }
+
+    public void finalizarPedido(Pedido pedido)throws PedidoInvalidoException{
+        if (pedido == null || !pedidosAndamento.remove(pedido)){
+            throw new PedidoInvalidoException("O pedido não esta em andamento neste restaurante");
+        }
+    }
+
+    public boolean isAbertoParaPedidos(){return aberto && pedidosAndamento.size() < limitePedidos;}
+    public void setEndereco(Endereco endereco) {this.endereco = endereco;}
     public void setTipoComida(String tipoComida)throws DadoInvalidoException {
         if (tipoComida == null || tipoComida.isBlank()){
             throw new DadoInvalidoException("Tipo de comida não pode ser vazia");
         }
         this.tipoComida = tipoComida.trim();
     }
-
     public void setAberto(boolean aberto) {this.aberto = aberto;}
 }
