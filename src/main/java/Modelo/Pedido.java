@@ -78,6 +78,7 @@ public class Pedido {
         }
         this.situacao = nova;
     }
+
     public int calcularVolume(){
         int volume = 0;
         for (ItemPedido ip : this.itens){
@@ -86,9 +87,20 @@ public class Pedido {
         return volume;
     }
 
-    public double getValorFrete() {
-        return valorFrete;
+    public void aceitar()throws SituacaoInvalidaException{
+        avancarSituacao(SituacaoPedido.EM_PREPARO);
     }
+
+    public void recusar() throws SituacaoInvalidaException, PedidoInvalidoException, DadoInvalidoException {
+        if (!situacao.podeIrPara(SituacaoPedido.RECUSADO)){
+            throw new SituacaoInvalidaException("Não é possível recusar um pedido em " + situacao);
+        }
+        restaurante.finalizarPedido(this);
+        situacao = SituacaoPedido.RECUSADO;
+        cliente.creditar(valorTotal);
+    }
+
+    public double getValorFrete() {return valorFrete;}
     public int getCodigo() {return codigo;}
     public Cliente getCliente() {return cliente;}
     public Restaurante getRestaurante(){return restaurante;}
