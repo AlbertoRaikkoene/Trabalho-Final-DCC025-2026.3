@@ -13,6 +13,7 @@ import java.util.Random;
 
 public class Pedido {
 
+    private static final int MAX_AVALIACOES = 2;
     private static final Random RANDOM = new Random();
 
     private final int codigo;
@@ -26,6 +27,7 @@ public class Pedido {
     private final double valorTotal;
     private SituacaoPedido situacao;
     private Entrega entrega;
+    private final List<Avaliacao> avaliacaos = new ArrayList<Avaliacao>();
 
     public Pedido(int codigo, Cliente cliente, Restaurante restaurante, List<ItemPedido>itens, Cupom cupom)
             throws PedidoInvalidoException, DadoInvalidoException, SaldoInsuficienteException {
@@ -139,6 +141,30 @@ public class Pedido {
         return String.format("%04d", RANDOM.nextInt(10000));
     }
 
+    public void avaliar(Avaliavel alvo, int nota) throws PedidoInvalidoException, DadoInvalidoException {
+        if (situacao != SituacaoPedido.ENTREGUE){
+            throw new PedidoInvalidoException("Só é possível avaliar pedidos entregue");
+        }
+        if (!isAvaliavelDoPedido(alvo)){
+            throw new PedidoInvalidoException("O alvo não faz parte desse pedido");
+        }
+        if (avaliacaos.size() >= MAX_AVALIACOES){
+            throw new PedidoInvalidoException("O pedido já foi avaliada por completo");
+        }
+        for (Avaliacao existente : avaliacaos){
+            if (existente.getAvaliado() == alvo){
+                throw new PedidoInvalidoException("Este participante já foi avaliado no pedido");
+            }
+        }
+        Avaliacao nova = new Avaliacao(this, alvo, nota);
+        avaliacaos.add(nova);
+        alvo.receberAvaliacao(nova);
+    }
+
+    private boolean isAvaliavelDoPedido(Avaliavel alvo){
+        return alvo == restaurante || (entrega != null && alvo == entrega.getMotoboy());
+    }
+
     public double getValorFrete() {return valorFrete;}
     public int getCodigo() {return codigo;}
     public Cliente getCliente() {return cliente;}
@@ -150,4 +176,5 @@ public class Pedido {
     public double getValorTotal() {return valorTotal;}
     public SituacaoPedido getSituacao(){return situacao;}
     public Entrega getEntrega(){return entrega;}
+    public List<Avaliacao> getAvaliacaos() {return Collections.unmodifiableList(avaliacaos);}
 }
