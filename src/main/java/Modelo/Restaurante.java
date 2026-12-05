@@ -16,6 +16,8 @@ public class Restaurante extends Usuario implements Avaliavel{
     private boolean aberto;
     private final int limitePedidos;
     private final List<Pedido> pedidosAndamento = new ArrayList<Pedido>();
+    private final List<Cupom> cupons = new ArrayList<Cupom>();
+    private final List<Secao> secoes = new ArrayList<Secao>();
 
     @Override
     public void receberAvaliacao(Avaliacao avaliacao){
@@ -63,6 +65,9 @@ public class Restaurante extends Usuario implements Avaliavel{
     public int getLimitePedidos() {return limitePedidos;}
     public boolean isAberto() {return aberto;}
     public List<Pedido> getPedidosAndamento(){return Collections.unmodifiableList(pedidosAndamento);}
+    public boolean possuiCupom(Cupom cupom){return cupons.contains(cupom);}
+    public List<Cupom> getCupons(){return Collections.unmodifiableList(cupons);}
+    public List<Secao> getSecoes() {return Collections.unmodifiableList(secoes);}
 
     public void adicionarPedido(Pedido pedido)throws PedidoInvalidoException {
         if (!isAbertoParaPedidos()){
@@ -76,6 +81,30 @@ public class Restaurante extends Usuario implements Avaliavel{
         if (pedido == null || !pedidosAndamento.remove(pedido)){
             throw new PedidoInvalidoException("O pedido não esta em andamento neste restaurante");
         }
+    }
+
+    public void adicionarCupom(Cupom cupom)throws DadoInvalidoException{
+        if (cupom == null){
+            throw new DadoInvalidoException("Cupom é obrigatório");
+        }
+        for (Cupom existente : cupons){
+            if (existente.getCodigo().equals(cupom.getCodigo())){
+                throw new DadoInvalidoException("Já existe um cupom com este código");
+            }
+        }
+        cupons.add(cupom);
+    }
+
+    public void adicionarSecao(Secao secao)throws DadoInvalidoException{
+        if (secao == null){
+            throw new DadoInvalidoException("Seção é obrigatório");
+        }
+        for (Secao existente : secoes){
+            if (existente.getNome().equalsIgnoreCase(secao.getNome())){
+                throw new DadoInvalidoException("Já existe uma seção com este nome");
+            }
+        }
+        secoes.add(secao);
     }
 
     public boolean isAbertoParaPedidos(){return aberto && pedidosAndamento.size() < limitePedidos;}
