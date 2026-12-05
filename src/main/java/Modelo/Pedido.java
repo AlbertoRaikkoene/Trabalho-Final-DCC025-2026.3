@@ -6,8 +6,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Pedido {
-    public int codigo;
-    public SituacaoPedido situacao;
+    private final int codigo;
+    private SituacaoPedido situacao;
     private double subtotal;
     double valorDesconto;
     private double valorFrete;
@@ -60,4 +60,6 @@ public class Pedido {
     public double getValorFrete() {
         return valorFrete;
     }
+    public int getCodigo() {return codigo;}
+    public SituacaoPedido getSituacao(){return situacao;}
 }
