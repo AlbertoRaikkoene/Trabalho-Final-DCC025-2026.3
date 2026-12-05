@@ -12,7 +12,6 @@ public class Pedido {
     double valorDesconto;
     private double valorFrete;
     private double valorTotal;
-
     private Cliente cliente;
     private Restaurante restaurante;
     private List<ItemPedido> itens;
@@ -23,15 +22,13 @@ public class Pedido {
         this.restaurante = restaurante;
         this.situacao = SituacaoPedido.AGUARDANDO_ACEITE;
         this.itens = new ArrayList<>();
-
         int distancia = this.restaurante.getEndereco().distanciaAte(this.cliente.getEndereco());
-        CalculadoraFrete calculadora = new CalculadoraFrete();
-        this.valorFrete = calculadora.calcularFrete(distancia);
+        this.valorFrete = CalculadoraFrete.calcularFrete(distancia);
 
     }
 
     public void avancarSituacao(SituacaoPedido nova) throws SituacaoInvalidaException{
-        if(this.situacao.podeIrPara(nova) == false){
+        if(!this.situacao.podeIrPara(nova)){
             throw new SituacaoInvalidaException(
                     "Não é possível alterar a situação de " + this.situacao + " para " + nova);
         }
