@@ -1,5 +1,7 @@
 package Modelo;
 
+import Excecoes.DadoInvalidoException;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -27,11 +29,26 @@ public class Restaurante extends Usuario implements Avaliavel{
         return "Restaurante";
     }
 
-    public Restaurante(String nome, String login, String email, String senha, String cnpj, Endereco endereco, String tipoComida, boolean aberto, int limitePedidos){
+    public Restaurante(String nome, String login, String email, String senha,
+                       String cnpj, Endereco endereco, String tipoComida, boolean aberto, int limitePedidos)
+            throws DadoInvalidoException {
         super(nome, login, email, senha);
+
+        if (endereco == null){
+            throw new DadoInvalidoException("Endereço é obrigatório");
+        }
+
+        if (tipoComida == null || tipoComida.isBlank()){
+            throw new DadoInvalidoException("Tipo de Comida é obrigatório");
+        }
+
+        if (limitePedidos <= 0){
+            throw new DadoInvalidoException("Limite de pedidos deve ser maior que zero");
+        }
+
         this.cnpj = cnpj;
         this.endereco = endereco;
-        this.tipoComida = tipoComida;
+        this.tipoComida = tipoComida.trim();
         this.aberto = aberto;
         this.limitePedidos = limitePedidos;
     }
@@ -49,7 +66,7 @@ public class Restaurante extends Usuario implements Avaliavel{
 
     public int getLimitePedidos() {return limitePedidos;}
 
-    public void setTipoComida(String tipoComida) {this.tipoComida = tipoComida;}
+    public void setTipoComida(String tipoComida) {this.tipoComida = tipoComida.trim();}
 
     public void setAberto(boolean aberto) {this.aberto = aberto;}
 }
