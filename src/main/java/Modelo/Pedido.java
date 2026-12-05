@@ -1,30 +1,74 @@
 package Modelo;
 
+import Excecoes.DadoInvalidoException;
+import Excecoes.PedidoInvalidoException;
+import Excecoes.SaldoInsuficienteException;
 import Excecoes.SituacaoInvalidaException;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Pedido {
     private final int codigo;
+    private final Cliente cliente;
+    private final Restaurante restaurante;
+    private final List<ItemPedido> itens;
+    private final Cupom cupom;
+    private final double subtotal;
+    private final double valorDesconto;
+    private final double valorFrete;
+    private final double valorTotal;
     private SituacaoPedido situacao;
-    private double subtotal;
-    double valorDesconto;
-    private double valorFrete;
-    private double valorTotal;
-    private Cliente cliente;
-    private Restaurante restaurante;
-    private List<ItemPedido> itens;
 
-    public Pedido(int codigo, Cliente cliente, Restaurante restaurante){
+    public Pedido(int codigo, Cliente cliente, Restaurante restaurante, List<ItemPedido>itens, Cupom cupom)
+            throws PedidoInvalidoException, DadoInvalidoException, SaldoInsuficienteException {
+        if (cliente == null || restaurante == null){
+            throw new PedidoInvalidoException("Cliente é obrigatório");
+        }
+        if (!restaurante.isAbertoParaPedidos()){
+            throw new PedidoInvalidoException("O restaurante está fechado ou atingiu o limite de pedidos");
+        }
+        if (itens == null || itens.isEmpty()){
+            throw new PedidoInvalidoException("Pedido deve conter pelo menos um item");
+        }
+
+        double soma = 0.0;
+        for (ItemPedido ip : itens){
+            soma += ip.calcularSubTotalItem();
+        }
+        double desconto = calcularDesconto(cupom, soma, restaurante);
+        int distancia = restaurante.getEndereco().distanciaAte(cliente.getEndereco());
+        double frete = CalculadoraFrete.calcularFrete(distancia);
+        double total = soma - desconto + frete;
+
+        cliente.debitar(total);
+
         this.codigo = codigo;
         this.cliente = cliente;
         this.restaurante = restaurante;
         this.situacao = SituacaoPedido.AGUARDANDO_ACEITE;
-        this.itens = new ArrayList<>();
-        int distancia = this.restaurante.getEndereco().distanciaAte(this.cliente.getEndereco());
+        this.itens = Collections.unmodifiableList(new ArrayList<>(itens));
+        this.cupom = cupom;
+        this.subtotal = soma;
+        this.valorDesconto = desconto;
         this.valorFrete = CalculadoraFrete.calcularFrete(distancia);
+        this.valorTotal = total;
 
+    }
+
+    private static double calcularDesconto(Cupom cupom, double subtotal, Restaurante restaurante) throws PedidoInvalidoException{
+        if (cupom == null){
+            return 0.0;
+        }
+        if (!restaurante.possuiCupom(cupom)){
+            throw new PedidoInvalidoException("O cupom não pertence ao restaurante");
+        }
+        if (!cupom.isValido(LocalDateTime.now())){
+            throw new PedidoInvalidoException("O cupom não esta no prazo de validade");
+        }
+        return Math.min(cupom.calcularDesconto(subtotal),subtotal);
     }
 
     public void avancarSituacao(SituacaoPedido nova) throws SituacaoInvalidaException{
@@ -41,25 +85,17 @@ public class Pedido {
         }
         return volume;
     }
-    public double calcularSubTotal(){
-        double soma = 0;
-        for(ItemPedido ip : this.itens){
-            soma += ip.calcularSubTotalItem();
-        }
-        this.subtotal = soma;
-        return this.subtotal;
-    }
-    public void atualizarValorTotal(){
-        this.valorTotal = calcularSubTotal() - this.valorDesconto + this.valorFrete;
-    }
-
-    public void setValorFrete(double valorFrete) {
-        this.valorFrete = valorFrete;
-    }
 
     public double getValorFrete() {
         return valorFrete;
     }
     public int getCodigo() {return codigo;}
+    public Cliente getCliente() {return cliente;}
+    public Restaurante getRestaurante(){return restaurante;}
+    public List<ItemPedido> getItens(){return itens;}
+    public Cupom getCupom(){return cupom;}
+    public double getSubtotal() {return subtotal;}
+    public double getValorDesconto() {return valorDesconto;}
+    public double getValorTotal() {return valorTotal;}
     public SituacaoPedido getSituacao(){return situacao;}
 }
