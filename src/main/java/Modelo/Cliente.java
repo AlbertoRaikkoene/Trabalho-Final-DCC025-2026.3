@@ -1,11 +1,17 @@
 package Modelo;
 
+import Excecoes.DadoInvalidoException;
 import Excecoes.SaldoInsuficienteException;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Cliente extends Usuario{
     private double saldo;
     private final String cpf;
     private Endereco endereco;
+    private final List<Transacao> transacoes = new ArrayList<Transacao>();
 
     public Cliente(String nome, String login, String email, String senha, String cpf, Endereco endereco){
         super(nome, login, email, senha);
@@ -18,19 +24,31 @@ public class Cliente extends Usuario{
         return "Cliente";
     }
 
-    public void Depositar(double valor){saldo = saldo + valor;}
+//    public void Depositar(double valor){saldo = saldo + valor;}
+
+    public void addCredito(double valor) throws DadoInvalidoException {
+        Transacao t = new Transacao(TipoTransacao.RECARGA, valor, LocalDateTime.now());  // valida antes
+        saldo += valor;
+        transacoes.add(t);
+    }
+
+    void creditar(double valor) throws DadoInvalidoException {
+        Transacao t = new Transacao(TipoTransacao.ESTORNO, valor, LocalDateTime.now());
+        saldo += valor;
+        transacoes.add(t);
+    }
 
     private boolean saldoDisponivel(double valor){
         return saldo >= valor;
     }
 
-    public void debitar(double valor) throws SaldoInsuficienteException{
-        if (saldoDisponivel(valor)){
-            this.saldo -= valor;
+    public void debitar(double valor) throws SaldoInsuficienteException, DadoInvalidoException{
+        Transacao t = new Transacao(TipoTransacao.DEBITO_PEDIDO, valor, LocalDateTime.now());
+        if (!saldoDisponivel(valor)){
+            throw new SaldoInsuficienteException("Saldo inferior à operação");
         }
-        else {
-            throw new SaldoInsuficienteException("ERRO CLIENTE.DEBITAR: Saldo inferior à operação");
-        }
+        this.saldo -= valor;
+        transacoes.add(t);
     }
 
     public Endereco getEndereco() { return endereco; }
