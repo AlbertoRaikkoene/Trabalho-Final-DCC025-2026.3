@@ -78,12 +78,11 @@ public class Pedido {
         return Math.min(cupom.calcularDesconto(subtotal),subtotal);
     }
 
-    public void avancarSituacao(SituacaoPedido nova) throws SituacaoInvalidaException{
+    private void validarSituacao(SituacaoPedido nova) throws SituacaoInvalidaException{
         if(!this.situacao.podeIrPara(nova)){
             throw new SituacaoInvalidaException(
                     "Não é possível alterar a situação de " + this.situacao + " para " + nova);
         }
-        this.situacao = nova;
     }
 
     public int calcularVolume(){
@@ -95,16 +94,15 @@ public class Pedido {
     }
 
     public void aceitar()throws SituacaoInvalidaException{
-        avancarSituacao(SituacaoPedido.EM_PREPARO);
+        validarSituacao(SituacaoPedido.EM_PREPARO);
+        situacao = SituacaoPedido.EM_PREPARO;
     }
 
     public void recusar() throws SituacaoInvalidaException, PedidoInvalidoException, DadoInvalidoException {
-        if (!situacao.podeIrPara(SituacaoPedido.RECUSADO)){
-            throw new SituacaoInvalidaException("Não é possível recusar um pedido em " + situacao);
-        }
+        validarSituacao(SituacaoPedido.RECUSADO);
         restaurante.finalizarPedido(this);
-        situacao = SituacaoPedido.RECUSADO;
         cliente.creditar(valorTotal);
+        situacao = SituacaoPedido.RECUSADO;
     }
 
     public Entrega iniciarEntrega(Motoboy motoboy) throws PedidoInvalidoException, DadoInvalidoException, SituacaoInvalidaException {
@@ -114,9 +112,7 @@ public class Pedido {
         if (entrega != null){
             throw new PedidoInvalidoException("O pedido já foi iniciado por um motoboy");
         }
-        if (!situacao.podeIrPara(SituacaoPedido.EM_ENTREGA)){
-            throw new SituacaoInvalidaException("Não é possível iniciar entrega com pedido em " + situacao);
-        }
+        validarSituacao(SituacaoPedido.EM_ENTREGA);
         Entrega nova = new Entrega(gerarCodigoEntrega(), 0.0, motoboy);
         situacao = SituacaoPedido.EM_ENTREGA;
         entrega = nova;
@@ -130,9 +126,7 @@ public class Pedido {
         if (!entrega.confirmaCodigoEntrega(codigoInformado)){
             throw new PedidoInvalidoException("Código de entrega incorreto");
         }
-        if (!situacao.podeIrPara(SituacaoPedido.ENTREGUE)){
-            throw new SituacaoInvalidaException("Não é possível finalizar entrega em " + situacao);
-        }
+        validarSituacao(SituacaoPedido.ENTREGUE);
         restaurante.finalizarPedido(this);
         situacao = SituacaoPedido.ENTREGUE;
     }
