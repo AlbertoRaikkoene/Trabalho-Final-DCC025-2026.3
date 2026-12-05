@@ -2,6 +2,8 @@ package Modelo;
 
 
 import Excecoes.DadoInvalidoException;
+import Excecoes.PedidoInvalidoException;
+import Excecoes.SituacaoInvalidaException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,8 +13,8 @@ public class Motoboy extends Usuario implements Avaliavel{
     private boolean disponivel;
     private double valorMinimoFrete;
     private int volumeMax = Integer.MAX_VALUE;
-
     private final List<Avaliacao> avaliacoes = new ArrayList<Avaliacao>();
+    private final List<Pedido> entregas = new ArrayList<Pedido>();
 
     @Override
     public void receberAvaliacao(Avaliacao avaliacao){
@@ -43,7 +45,25 @@ public class Motoboy extends Usuario implements Avaliavel{
         }
         this.valorMinimoFrete = valorMinimoFrete;
         this.volumeMax = volumeMaximo;
+    }
 
+    public Entrega assumirEntrega(Pedido pedido)
+            throws PedidoInvalidoException, SituacaoInvalidaException, DadoInvalidoException {
+        if (pedido == null){
+            throw new PedidoInvalidoException("Pedido é obrigatório");
+        }
+        if (!disponivel){
+            throw new PedidoInvalidoException("Motoboy não está disponível no momento");
+        }
+        if (pedido.getValorFrete() < valorMinimoFrete){
+            throw new PedidoInvalidoException("O frete esta abaixo do minimo");
+        }
+        if (pedido.calcularVolume() > volumeMax){
+            throw new PedidoInvalidoException("Volume acima do limite aceito");
+        }
+        Entrega entrega = pedido.iniciarEntrega(this);
+        entregas.add(pedido);
+        return entrega;
     }
 
     public void setDisponivel(boolean disponivel) {this.disponivel = disponivel;}
