@@ -9,8 +9,12 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Random;
 
 public class Pedido {
+
+    private static final Random RANDOM = new Random();
+
     private final int codigo;
     private final Cliente cliente;
     private final Restaurante restaurante;
@@ -21,6 +25,7 @@ public class Pedido {
     private final double valorFrete;
     private final double valorTotal;
     private SituacaoPedido situacao;
+    private Entrega entrega;
 
     public Pedido(int codigo, Cliente cliente, Restaurante restaurante, List<ItemPedido>itens, Cupom cupom)
             throws PedidoInvalidoException, DadoInvalidoException, SaldoInsuficienteException {
@@ -100,6 +105,40 @@ public class Pedido {
         cliente.creditar(valorTotal);
     }
 
+    public Entrega iniciarEntrega(Motoboy motoboy) throws PedidoInvalidoException, DadoInvalidoException, SituacaoInvalidaException {
+        if (motoboy == null){
+            throw new PedidoInvalidoException("Motoboy é obrigatório");
+        }
+        if (entrega != null){
+            throw new PedidoInvalidoException("O pedido já foi iniciado por um motoboy");
+        }
+        if (!situacao.podeIrPara(SituacaoPedido.EM_ENTREGA)){
+            throw new SituacaoInvalidaException("Não é possível iniciar entrega com pedido em " + situacao);
+        }
+        Entrega nova = new Entrega(gerarCodigoEntrega(), 0.0, motoboy);
+        situacao = SituacaoPedido.EM_ENTREGA;
+        entrega = nova;
+        return nova;
+    }
+
+    public void encerrarEntrega(String codigoInformado) throws PedidoInvalidoException, SituacaoInvalidaException {
+        if (entrega == null){
+            throw new PedidoInvalidoException("O pedido ainda não esta em entrega");
+        }
+        if (!entrega.confirmaCodigoEntrega(codigoInformado)){
+            throw new PedidoInvalidoException("Código de entrega incorreto");
+        }
+        if (!situacao.podeIrPara(SituacaoPedido.ENTREGUE)){
+            throw new SituacaoInvalidaException("Não é possível finalizar entrega em " + situacao);
+        }
+        restaurante.finalizarPedido(this);
+        situacao = SituacaoPedido.ENTREGUE;
+    }
+
+    private static String gerarCodigoEntrega(){
+        return String.format("%04d", RANDOM.nextInt(10000));
+    }
+
     public double getValorFrete() {return valorFrete;}
     public int getCodigo() {return codigo;}
     public Cliente getCliente() {return cliente;}
@@ -110,4 +149,5 @@ public class Pedido {
     public double getValorDesconto() {return valorDesconto;}
     public double getValorTotal() {return valorTotal;}
     public SituacaoPedido getSituacao(){return situacao;}
+    public Entrega getEntrega(){return entrega;}
 }
