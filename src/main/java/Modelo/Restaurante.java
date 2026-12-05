@@ -66,7 +66,12 @@ public class Restaurante extends Usuario implements Avaliavel{
 
     public int getLimitePedidos() {return limitePedidos;}
 
-    public void setTipoComida(String tipoComida) {this.tipoComida = tipoComida.trim();}
+    public void setTipoComida(String tipoComida)throws DadoInvalidoException {
+        if (tipoComida == null || tipoComida.isBlank()){
+            throw new DadoInvalidoException("Tipo de comida não pode ser vazia");
+        }
+        this.tipoComida = tipoComida.trim();
+    }
 
     public void setAberto(boolean aberto) {this.aberto = aberto;}
 }
