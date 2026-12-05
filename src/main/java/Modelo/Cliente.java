@@ -5,6 +5,7 @@ import Excecoes.SaldoInsuficienteException;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Cliente extends Usuario{
@@ -23,8 +24,6 @@ public class Cliente extends Usuario{
     public String getTipoUsuario(){
         return "Cliente";
     }
-
-//    public void Depositar(double valor){saldo = saldo + valor;}
 
     public void addCredito(double valor) throws DadoInvalidoException {
         Transacao t = new Transacao(TipoTransacao.RECARGA, valor, LocalDateTime.now());  // valida antes
@@ -53,7 +52,7 @@ public class Cliente extends Usuario{
 
     public Endereco getEndereco() { return endereco; }
     public void setEndereco(Endereco endereco) { this.endereco = endereco; }
-    public double getSaldo() {
-        return saldo;
-    }
+    public double getSaldo() {return saldo;}
+    public String getCpf(){return cpf;}
+    public List<Transacao> getTransacoes(){return Collections.unmodifiableList(transacoes);}
 }
