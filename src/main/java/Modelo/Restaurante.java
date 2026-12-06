@@ -2,6 +2,7 @@ package Modelo;
 
 import Excecoes.DadoInvalidoException;
 import Excecoes.PedidoInvalidoException;
+import Excecoes.SituacaoInvalidaException;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -117,6 +118,24 @@ public class Restaurante extends Usuario implements Avaliavel{
             }
         }
         secoes.add(secao);
+    }
+
+    public void aceitarPedido(Pedido pedido)
+            throws PedidoInvalidoException, SituacaoInvalidaException {
+        verificarRestaurantePedido(pedido);
+        pedido.aceitar();
+    }
+
+    public void recusarPedido(Pedido pedido)
+            throws PedidoInvalidoException, SituacaoInvalidaException, DadoInvalidoException {
+        verificarRestaurantePedido(pedido);
+        pedido.recusar();
+    }
+
+    private void verificarRestaurantePedido(Pedido pedido) throws PedidoInvalidoException {
+        if (pedido == null || pedido.getRestaurante() != this){
+            throw new PedidoInvalidoException("O pedido não pertence a esse restaurante");
+        }
     }
 
     public boolean isAbertoParaPedidos(){return aberto && pedidosAndamento.size() < limitePedidos;}
