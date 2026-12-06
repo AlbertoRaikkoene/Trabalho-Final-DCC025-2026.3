@@ -27,12 +27,13 @@ public class Pedido {
     private final double valorTotal;
     private SituacaoPedido situacao;
     private Entrega entrega;
-    private final List<Avaliacao> avaliacaos = new ArrayList<Avaliacao>();
+    private boolean confirmado;
+    private final List<Avaliacao> avaliacoes = new ArrayList<Avaliacao>();
 
     public Pedido(int codigo, Cliente cliente, Restaurante restaurante, List<ItemPedido>itens, Cupom cupom)
             throws PedidoInvalidoException, DadoInvalidoException, SaldoInsuficienteException {
         if (cliente == null || restaurante == null){
-            throw new PedidoInvalidoException("Cliente é obrigatório");
+            throw new PedidoInvalidoException("Cliente e Restaurante são obrigatórios");
         }
         if (!restaurante.isAbertoParaPedidos()){
             throw new PedidoInvalidoException("O restaurante está fechado ou atingiu o limite de pedidos");
@@ -48,21 +49,18 @@ public class Pedido {
         double desconto = calcularDesconto(cupom, soma, restaurante);
         int distancia = restaurante.getEndereco().distanciaAte(cliente.getEndereco());
         double frete = CalculadoraFrete.calcularFrete(distancia);
-        double total = soma - desconto + frete;
-
-        cliente.debitar(total);
 
         this.codigo = codigo;
         this.cliente = cliente;
         this.restaurante = restaurante;
-        this.situacao = SituacaoPedido.AGUARDANDO_ACEITE;
         this.itens = Collections.unmodifiableList(new ArrayList<>(itens));
         this.cupom = cupom;
         this.subtotal = soma;
         this.valorDesconto = desconto;
-        this.valorFrete = CalculadoraFrete.calcularFrete(distancia);
-        this.valorTotal = total;
-
+        this.valorFrete = frete;
+        this.valorTotal = soma - desconto + frete;
+        this.situacao = SituacaoPedido.AGUARDANDO_ACEITE;
+        this.confirmado = false;
     }
 
     private static double calcularDesconto(Cupom cupom, double subtotal, Restaurante restaurante) throws PedidoInvalidoException{
@@ -143,16 +141,16 @@ public class Pedido {
         if (!isAvaliavelDoPedido(alvo)){
             throw new PedidoInvalidoException("O alvo não faz parte desse pedido");
         }
-        if (avaliacaos.size() >= MAX_AVALIACOES){
+        if (avaliacoes.size() >= MAX_AVALIACOES){
             throw new PedidoInvalidoException("O pedido já foi avaliada por completo");
         }
-        for (Avaliacao existente : avaliacaos){
+        for (Avaliacao existente : avaliacoes){
             if (existente.getAvaliado() == alvo){
                 throw new PedidoInvalidoException("Este participante já foi avaliado no pedido");
             }
         }
         Avaliacao nova = new Avaliacao(this, alvo, nota);
-        avaliacaos.add(nova);
+        avaliacoes.add(nova);
         alvo.receberAvaliacao(nova);
     }
 
@@ -175,6 +173,21 @@ public class Pedido {
         entrega.registrarGorjeta(valor);
     }
 
+    public void confirmar()
+            throws PedidoInvalidoException, SaldoInsuficienteException, DadoInvalidoException {
+        if (confirmado) {
+            throw new PedidoInvalidoException("Este pedido já foi confirmado.");
+        }
+        restaurante.adicionarPedido(this);
+        try {
+            cliente.debitar(valorTotal);
+        } catch (SaldoInsuficienteException | DadoInvalidoException e) {
+            restaurante.finalizarPedido(this);
+            throw e;
+        }
+        confirmado = true;
+    }
+
     public double getValorFrete() {return valorFrete;}
     public int getCodigo() {return codigo;}
     public Cliente getCliente() {return cliente;}
@@ -186,5 +199,5 @@ public class Pedido {
     public double getValorTotal() {return valorTotal;}
     public SituacaoPedido getSituacao(){return situacao;}
     public Entrega getEntrega(){return entrega;}
-    public List<Avaliacao> getAvaliacaos() {return Collections.unmodifiableList(avaliacaos);}
+    public List<Avaliacao> getAvaliacoes() {return Collections.unmodifiableList(avaliacoes);}
 }
