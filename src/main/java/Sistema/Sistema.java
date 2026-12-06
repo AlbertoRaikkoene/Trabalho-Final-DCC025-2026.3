@@ -128,6 +128,7 @@ public class Sistema {
         if (repoUsuario != null){
             for(Usuario u : repoUsuario.carregar()){
                 usuarios.put(u.getLogin(), u);
+                Usuario.atualizarContadorID(u.getID());
             }
         }
         if (repoPedido != null){
