@@ -18,6 +18,7 @@ public class Restaurante extends Usuario implements Avaliavel{
     private final List<Pedido> pedidosAndamento = new ArrayList<Pedido>();
     private final List<Cupom> cupons = new ArrayList<Cupom>();
     private final List<Secao> secoes = new ArrayList<Secao>();
+    private String horarioFuncionamento;
 
     @Override
     public void receberAvaliacao(Avaliacao avaliacao){
@@ -35,7 +36,8 @@ public class Restaurante extends Usuario implements Avaliavel{
     }
 
     public Restaurante(String nome, String login, String email, String senha,
-                       String cnpj, Endereco endereco, String tipoComida, boolean aberto, int limitePedidos)
+                       String cnpj, Endereco endereco, String tipoComida, String horarioFuncionamento,
+                       boolean aberto, int limitePedidos)
             throws DadoInvalidoException {
         super(nome, login, email, senha);
 
@@ -55,11 +57,16 @@ public class Restaurante extends Usuario implements Avaliavel{
             throw new DadoInvalidoException("CNPJ inválido");
         }
 
+        if (horarioFuncionamento == null || horarioFuncionamento.isBlank()){
+            throw new DadoInvalidoException("Horário de funcionamento é obrigatório");
+        }
+
         this.cnpj = ValidadorDocumentos.somenteDigitos(cnpj);
         this.endereco = endereco;
         this.tipoComida = tipoComida.trim();
         this.aberto = aberto;
         this.limitePedidos = limitePedidos;
+        this.horarioFuncionamento = horarioFuncionamento.trim();
     }
 
     public Endereco getEndereco() {return endereco;}
@@ -72,6 +79,7 @@ public class Restaurante extends Usuario implements Avaliavel{
     public boolean possuiCupom(Cupom cupom){return cupons.contains(cupom);}
     public List<Cupom> getCupons(){return Collections.unmodifiableList(cupons);}
     public List<Secao> getSecoes() {return Collections.unmodifiableList(secoes);}
+    public String getHorarioFuncionamento(){return horarioFuncionamento;}
 
     public void adicionarPedido(Pedido pedido)throws PedidoInvalidoException {
         if (!isAbertoParaPedidos()){
