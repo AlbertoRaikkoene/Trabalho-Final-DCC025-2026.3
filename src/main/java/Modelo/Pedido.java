@@ -10,13 +10,14 @@ Matrículas:
  */
 import Excecoes.*;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
-public class Pedido {
+public class Pedido implements Serializable {
 
     private static final int MAX_AVALIACOES = 2;
     private static final Random RANDOM = new Random();

@@ -10,9 +10,10 @@ Matrículas:
  */
 import Excecoes.DadoInvalidoException;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 
-public abstract class Cupom {
+public abstract class Cupom implements Serializable {
     private final String codigo;
     private final LocalDateTime validade;
 

@@ -10,11 +10,12 @@ Matrículas:
  */
 import Excecoes.DadoInvalidoException;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class Secao {
+public class Secao implements Serializable {
     private String nome;
     private final List<Item> itens = new ArrayList<Item>();
 

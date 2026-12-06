@@ -12,7 +12,7 @@ import Excecoes.DadoInvalidoException;
 
 import java.time.LocalDateTime;
 
-public class Transacao {
+public class Transacao implements Serializable {
 
     private final TipoTransacao tipo;
     private final double valor;

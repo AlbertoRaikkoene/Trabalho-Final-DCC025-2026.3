@@ -10,10 +10,11 @@ Matrículas:
  */
 import Excecoes.DadoInvalidoException;
 
+import java.io.Serializable;
 import java.util.LinkedHashSet;
 import java.util.List;
 
-public class Avaliacao {
+public class Avaliacao implements Serializable {
     private final Pedido pedido;
     private final Avaliavel avaliado;
     private final int nota;

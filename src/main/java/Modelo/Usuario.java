@@ -10,9 +10,10 @@ Matrículas:
  */
 import Excecoes.DadoInvalidoException;
 
+import java.io.Serializable;
 import java.util.Map;
 
-public abstract class Usuario {
+public abstract class Usuario implements Serializable {
     private static int ContadorID = 0;
     private final int ID;
 
@@ -27,6 +28,11 @@ public abstract class Usuario {
         this.email = validarObrigatorio(email, "Email");
         this.senha = validarObrigatorio(senha, "Senha");
         this.ID = ++ContadorID;
+    }
+    public static void atualizarContadorID(int maiorID){
+        if (maiorID > ContadorID){
+            ContadorID = maiorID;
+        }
     }
 
     private static String validarNome(String nome) throws DadoInvalidoException {

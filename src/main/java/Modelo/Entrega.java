@@ -10,9 +10,10 @@ Matrículas:
  */
 import Excecoes.DadoInvalidoException;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 
-public class Entrega {
+public class Entrega implements Serializable {
     private final String codigoEntrega;
     private double gorjeta;
     private final Motoboy motoboy;

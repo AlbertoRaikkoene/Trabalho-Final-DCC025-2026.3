@@ -1,4 +1,5 @@
 package Modelo;
+import java.io.Serializable;
 import java.lang.Math;
 /*
 Nomes:
@@ -9,7 +10,7 @@ Matrículas:
 1. 202565122a
 2. 202565132ab
  */
-public class Endereco {
+public class Endereco implements Serializable {
     private int x;
     private int y;
     private String descricao;
@@ -23,4 +24,9 @@ public class Endereco {
         return Math.abs(this.x - z.x) + Math.abs(this.y - z.y);
     }
 
+    public int getX() {return x;}
+
+    public int getY() {return y;}
+
+    public String getDescricao() {return descricao;}
 }

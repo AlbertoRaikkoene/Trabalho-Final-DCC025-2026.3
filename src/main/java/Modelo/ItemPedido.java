@@ -11,7 +11,9 @@ Matrículas:
 import Excecoes.DadoInvalidoException;
 import Excecoes.PedidoInvalidoException;
 
-public class ItemPedido {
+import java.io.Serializable;
+
+public class ItemPedido implements Serializable {
     private final Item item;
     private final double precoUnitario;
     private int quantidade;

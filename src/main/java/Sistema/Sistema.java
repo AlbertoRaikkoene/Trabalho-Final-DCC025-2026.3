@@ -23,6 +23,7 @@ public class Sistema {
     private final Map<String, Usuario> usuarios = new HashMap<String, Usuario>();
     private final List<Pedido> pedidos = new ArrayList<Pedido>();
 
+
     public void cadastrarUsuario(Usuario usuario) throws DadoInvalidoException {
         if (usuario == null){
             throw new DadoInvalidoException("Usuário é obrigatório");
@@ -77,14 +78,14 @@ public class Sistema {
 
     private boolean pertenceAo(Pedido pedido, Usuario usuario){
         if (usuario instanceof Cliente){
-            return pedido.getCliente() == usuario;
+            return pedido.getCliente().getLogin().equals(usuario.getLogin());
         }
         if (usuario instanceof Restaurante){
-            return pedido.getRestaurante() == usuario;
+            return pedido.getRestaurante().getLogin().equals(usuario.getLogin());
         }
         if (usuario instanceof Motoboy){
             Entrega entrega = pedido.getEntrega();
-            return entrega != null && entrega.getMotoboy() == usuario;
+            return entrega != null && entrega.getMotoboy().getLogin().equals(usuario.getLogin());
         }
         return false;
     }
