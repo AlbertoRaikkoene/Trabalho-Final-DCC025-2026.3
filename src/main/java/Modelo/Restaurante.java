@@ -23,7 +23,7 @@ public class Restaurante extends Usuario implements Avaliavel{
     private Endereco endereco;
     private String tipoComida;
     private boolean aberto;
-    private final int limitePedidos;
+    private int limitePedidos;
     private final List<Pedido> pedidosAndamento = new ArrayList<Pedido>();
     private final List<Cupom> cupons = new ArrayList<Cupom>();
     private final List<Secao> secoes = new ArrayList<Secao>();
@@ -155,4 +155,25 @@ public class Restaurante extends Usuario implements Avaliavel{
         this.tipoComida = tipoComida.trim();
     }
     public void setAberto(boolean aberto) {this.aberto = aberto;}
+
+    public void setHorarioFuncionamento(String horario) throws DadoInvalidoException {
+        if (horario == null || horario.isBlank()) {
+            throw new DadoInvalidoException("Horário de funcionamento é obrigatório");
+        }
+        this.horarioFuncionamento = horario.trim();
+    }
+
+    public void setLimitePedidos(int limite) throws DadoInvalidoException {
+        if (limite <= 0) {
+            throw new DadoInvalidoException("Limite de pedidos deve ser maior que zero");
+        }
+        this.limitePedidos = limite;
+    }
+
+    public void removerSecao(Secao secao) throws DadoInvalidoException {
+        if (secao == null || !secoes.remove(secao)) {
+            throw new DadoInvalidoException("A seção não pertence ao cardápio");
+        }
+    }
+
 }
