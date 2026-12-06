@@ -1,5 +1,6 @@
 package Visao;
 
+import Excecoes.RUFoodException;
 import Modelo.*;
 import Sistema.Sistema;
 
@@ -45,6 +46,44 @@ public class TelaPrincipal extends JFrame {
             painelMotoboy = new PainelMotoboy(sistema, this, m);
             container.add(painelMotoboy, "MOTOBOY");
             cardLayout.show(container, "MOTOBOY");
+        }
+    }
+
+    public void abrirDialogoConta(Usuario usuario) {
+        JTextField txtNome = new JTextField(usuario.getNome());
+        JTextField txtEmail = new JTextField(usuario.getEmail());
+        JPasswordField txtSenha = new JPasswordField();
+        JPanel form = new JPanel(new GridLayout(0, 2, 4, 4));
+        form.add(new JLabel("Nome:"));
+        form.add(txtNome);
+        form.add(new JLabel("E-mail:"));
+        form.add(txtEmail);
+        form.add(new JLabel("Nova senha:"));
+        form.add(txtSenha);
+        form.add(new JLabel("(vazio mantém a atual)"));
+        form.add(new JLabel(""));
+
+        Object[] opcoes = {"Salvar", "Excluir conta", "Cancelar"};
+        int op = JOptionPane.showOptionDialog(this, form, "Minha Conta",
+                JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null, opcoes, opcoes[0]);
+        try {
+            if (op == 0) {
+                usuario.setNome(txtNome.getText());
+                usuario.setEmail(txtEmail.getText());
+                String novaSenha = new String(txtSenha.getPassword());
+                if (!novaSenha.isEmpty()) usuario.setSenha(novaSenha);
+                sistema.salvarTudo();
+                exibirInfo("Dados atualizados!");
+            } else if (op == 1) {
+                int confirma = JOptionPane.showConfirmDialog(this,
+                        "Excluir a conta permanentemente?", "Confirmar", JOptionPane.YES_NO_OPTION);
+                if (confirma == JOptionPane.YES_OPTION) {
+                    sistema.removerUsuario(usuario);
+                    mostrarLogin();
+                }
+            }
+        } catch (RUFoodException ex) {
+            exibirErro(ex);
         }
     }
 
