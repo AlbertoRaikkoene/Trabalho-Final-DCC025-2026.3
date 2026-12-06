@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
 public abstract class Cupom implements Serializable {
     private final String codigo;
     private final LocalDateTime validade;
-
+    private static final long serialVersionUID = 1L;
     public Cupom(String codigo, LocalDateTime validade)throws DadoInvalidoException{
         if (codigo == null || codigo.isBlank()){
             throw new DadoInvalidoException("O código é obrigatório");

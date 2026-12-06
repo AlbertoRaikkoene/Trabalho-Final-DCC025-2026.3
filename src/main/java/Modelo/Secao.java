@@ -18,7 +18,7 @@ import java.util.List;
 public class Secao implements Serializable {
     private String nome;
     private final List<Item> itens = new ArrayList<Item>();
-
+    private static final long serialVersionUID = 1L;
     public Secao(String nome)throws DadoInvalidoException{
         setNome(nome);
     }

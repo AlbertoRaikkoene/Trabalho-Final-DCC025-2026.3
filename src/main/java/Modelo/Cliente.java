@@ -21,7 +21,7 @@ public class Cliente extends Usuario{
     private final String cpf;
     private Endereco endereco;
     private final List<Transacao> transacoes = new ArrayList<Transacao>();
-
+    private static final long serialVersionUID = 1L;
     public Cliente(String nome, String login, String email, String senha, String cpf, Endereco endereco) throws DadoInvalidoException {
         super(nome, login, email, senha);
         if(!ValidadorDocumentos.validarCPF(cpf)){

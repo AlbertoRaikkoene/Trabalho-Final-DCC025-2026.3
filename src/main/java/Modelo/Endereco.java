@@ -14,7 +14,7 @@ public class Endereco implements Serializable {
     private int x;
     private int y;
     private String descricao;
-
+    private static final long serialVersionUID = 1L;
     public Endereco(int x, int y, String desc) {
         this.x = x;
         this.y = y;

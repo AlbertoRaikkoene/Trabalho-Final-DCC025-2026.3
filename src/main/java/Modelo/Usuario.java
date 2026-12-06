@@ -17,7 +17,7 @@ import java.util.Objects;
 public abstract class Usuario implements Serializable {
     private static int ContadorID = 0;
     private final int ID;
-
+    private static final long serialVersionUID = 1L;
     private String nome;
     private String login;
     private String email;

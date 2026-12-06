@@ -23,7 +23,7 @@ public class Motoboy extends Usuario implements Avaliavel{
     private int volumeMax = Integer.MAX_VALUE;
     private final List<Avaliacao> avaliacoes = new ArrayList<Avaliacao>();
     private final List<Pedido> entregas = new ArrayList<Pedido>();
-
+    private static final long serialVersionUID = 1L;
     @Override
     public void receberAvaliacao(Avaliacao avaliacao){
         avaliacoes.add(avaliacao);

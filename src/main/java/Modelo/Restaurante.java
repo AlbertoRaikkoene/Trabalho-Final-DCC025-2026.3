@@ -28,7 +28,7 @@ public class Restaurante extends Usuario implements Avaliavel{
     private final List<Cupom> cupons = new ArrayList<Cupom>();
     private final List<Secao> secoes = new ArrayList<Secao>();
     private String horarioFuncionamento;
-
+    private static final long serialVersionUID = 1L;
     @Override
     public void receberAvaliacao(Avaliacao avaliacao){
         avaliacoes.add(avaliacao);

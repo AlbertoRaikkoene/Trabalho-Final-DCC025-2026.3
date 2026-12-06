@@ -21,7 +21,7 @@ public class Pedido implements Serializable {
 
     private static final int MAX_AVALIACOES = 2;
     private static final Random RANDOM = new Random();
-
+    private static final long serialVersionUID = 1L;
     private final int codigo;
     private final Cliente cliente;
     private final Restaurante restaurante;

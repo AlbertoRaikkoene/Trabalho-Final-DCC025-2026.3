@@ -14,7 +14,7 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 
 public class Transacao implements Serializable {
-
+    private static final long serialVersionUID = 1L;
     private final TipoTransacao tipo;
     private final double valor;
     private final LocalDateTime data;

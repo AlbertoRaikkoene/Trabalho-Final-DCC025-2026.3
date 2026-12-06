@@ -17,7 +17,7 @@ public class ItemPedido implements Serializable {
     private final Item item;
     private final double precoUnitario;
     private int quantidade;
-
+    private static final long serialVersionUID = 1L;
     public ItemPedido(Item item, int quantidade)throws DadoInvalidoException, PedidoInvalidoException{
         if (item == null){
             throw new DadoInvalidoException("O item é obrigatório");

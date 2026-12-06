@@ -19,7 +19,7 @@ public class Entrega implements Serializable {
     private final Motoboy motoboy;
     private boolean gorjetaRegistrada;
     private LocalDateTime dataConclusao;
-
+    private static final long serialVersionUID = 1L;
     public Entrega(String codigoEntrega, double gorjeta, Motoboy motoboy)throws DadoInvalidoException{
         if (codigoEntrega == null || codigoEntrega.isBlank()){
             throw new DadoInvalidoException("Código de entrega é obrigatório");

@@ -18,7 +18,7 @@ public class Avaliacao implements Serializable {
     private final Pedido pedido;
     private final Avaliavel avaliado;
     private final int nota;
-
+    private static final long serialVersionUID = 1L;
     public Avaliacao(Pedido pedido, Avaliavel avaliado, int nota)throws DadoInvalidoException {
         if(1 > nota || nota > 5){
             throw new DadoInvalidoException("Nota deve estar entre 1 e 5");
