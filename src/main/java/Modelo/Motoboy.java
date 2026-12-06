@@ -6,6 +6,7 @@ import Excecoes.PedidoInvalidoException;
 import Excecoes.SituacaoInvalidaException;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Motoboy extends Usuario implements Avaliavel{
@@ -66,9 +67,20 @@ public class Motoboy extends Usuario implements Avaliavel{
         return entrega;
     }
 
+    public double calcularGanhos(){
+        double total = 0.0;
+        for (Pedido p : entregas){
+            if (p.getSituacao() == SituacaoPedido.ENTREGUE){
+                total += p.getValorFrete() + p.getEntrega().getGorjeta();
+            }
+        }
+        return total;
+    }
+
     public void setDisponivel(boolean disponivel) {this.disponivel = disponivel;}
 
     public boolean isDisponivel() {return disponivel;}
     public double getValorMinimoFrete() {return valorMinimoFrete;}
     public int getVolumeMax() {return volumeMax;}
+    public List<Pedido> getEntregas() {return Collections.unmodifiableList(entregas);}
 }
