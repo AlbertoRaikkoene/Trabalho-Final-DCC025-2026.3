@@ -10,6 +10,7 @@ Matrículas:
  */
 import Excecoes.DadoInvalidoException;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 
 public class Transacao implements Serializable {

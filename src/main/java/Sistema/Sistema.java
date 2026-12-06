@@ -12,6 +12,7 @@ import Excecoes.DadoInvalidoException;
 import Excecoes.PedidoInvalidoException;
 import Excecoes.SaldoInsuficienteException;
 import Modelo.*;
+import Persistencia.Repositorio;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -22,7 +23,14 @@ public class Sistema {
 
     private final Map<String, Usuario> usuarios = new HashMap<String, Usuario>();
     private final List<Pedido> pedidos = new ArrayList<Pedido>();
+    private final Repositorio<Usuario> repoUsuario;
+    private final Repositorio<Pedido> repoPedido;
 
+    public Sistema(Repositorio<Usuario> repoUsuario, Repositorio<Pedido> repoPedido) {
+        this.repoUsuario = repoUsuario;
+        this.repoPedido = repoPedido;
+        carregarDados();
+    }
 
     public void cadastrarUsuario(Usuario usuario) throws DadoInvalidoException {
         if (usuario == null){
@@ -89,4 +97,42 @@ public class Sistema {
         }
         return false;
     }
+
+    public List<Restaurante> listarRestaurantes(){
+        List<Restaurante> resultado = new ArrayList<>();
+        for (Usuario u: usuarios.values()){
+            if(u instanceof Restaurante r){
+                resultado.add(r);
+            }
+        }
+        return resultado;
+    }
+    public List<Pedido> listarPedidosDisponiveisEntrega(){
+        List<Pedido> disponiveis = new ArrayList<>();
+        for (Pedido p: pedidos){
+            if (p.getSituacao() == SituacaoPedido.EM_PREPARO && p.getEntrega() == null){
+                disponiveis.add(p);
+            }
+        }
+        return disponiveis;
+    }
+    public void salvarTudo(){
+        if (repoUsuario != null){
+            repoUsuario.salvar(new ArrayList<>(usuarios.values()));
+        }
+        if (repoPedido != null){
+            repoPedido.salvar(new ArrayList<>(pedidos));
+        }
+    }
+    private void carregarDados(){
+        if (repoUsuario != null){
+            for(Usuario u : repoUsuario.carregar()){
+                usuarios.put(u.getLogin(), u);
+            }
+        }
+        if (repoPedido != null){
+            pedidos.addAll(repoPedido.carregar());
+        }
+    }
+
 }

@@ -12,6 +12,7 @@ import Excecoes.DadoInvalidoException;
 
 import java.io.Serializable;
 import java.util.Map;
+import java.util.Objects;
 
 public abstract class Usuario implements Serializable {
     private static int ContadorID = 0;
@@ -29,6 +30,19 @@ public abstract class Usuario implements Serializable {
         this.senha = validarObrigatorio(senha, "Senha");
         this.ID = ++ContadorID;
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Usuario usuario = (Usuario) o;
+        return Objects.equals(login, usuario.login);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(login);
+    }
+
     public static void atualizarContadorID(int maiorID){
         if (maiorID > ContadorID){
             ContadorID = maiorID;
