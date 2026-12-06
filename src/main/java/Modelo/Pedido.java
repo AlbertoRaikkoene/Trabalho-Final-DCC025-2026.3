@@ -1,9 +1,6 @@
 package Modelo;
 
-import Excecoes.DadoInvalidoException;
-import Excecoes.PedidoInvalidoException;
-import Excecoes.SaldoInsuficienteException;
-import Excecoes.SituacaoInvalidaException;
+import Excecoes.*;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -31,7 +28,7 @@ public class Pedido {
     private final List<Avaliacao> avaliacoes = new ArrayList<Avaliacao>();
 
     public Pedido(int codigo, Cliente cliente, Restaurante restaurante, List<ItemPedido>itens, Cupom cupom)
-            throws PedidoInvalidoException, DadoInvalidoException, SaldoInsuficienteException {
+            throws PedidoInvalidoException {
         if (cliente == null || restaurante == null){
             throw new PedidoInvalidoException("Cliente e Restaurante são obrigatórios");
         }
@@ -117,12 +114,13 @@ public class Pedido {
         return nova;
     }
 
-    public void encerrarEntrega(String codigoInformado) throws PedidoInvalidoException, SituacaoInvalidaException {
+    public void encerrarEntrega(String codigoInformado)
+            throws PedidoInvalidoException, SituacaoInvalidaException, CodigoEntregaInvalidoException {
         if (entrega == null){
             throw new PedidoInvalidoException("O pedido ainda não esta em entrega");
         }
         if (!entrega.confirmaCodigoEntrega(codigoInformado)){
-            throw new PedidoInvalidoException("Código de entrega incorreto");
+            throw new CodigoEntregaInvalidoException("Código de entrega incorreto");
         }
         validarSituacao(SituacaoPedido.ENTREGUE);
         restaurante.finalizarPedido(this);
