@@ -195,6 +195,9 @@ public class Pedido implements Serializable {
         confirmado = true;
     }
 
+    public boolean isFinalizado(){
+        return situacao == SituacaoPedido.ENTREGUE || situacao == SituacaoPedido.RECUSADO;
+    }
     public double getValorFrete() {return valorFrete;}
     public int getCodigo() {return codigo;}
     public Cliente getCliente() {return cliente;}

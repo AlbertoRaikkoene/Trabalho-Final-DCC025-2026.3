@@ -42,6 +42,19 @@ public class Sistema {
         usuarios.put(usuario.getLogin(), usuario);
     }
 
+    public void removerUsuario(Usuario usuario) throws DadoInvalidoException, PedidoInvalidoException {
+        if (usuario == null || !usuarios.containsKey(usuario.getLogin())) {
+            throw new DadoInvalidoException("Usuário não encontrado");
+        }
+        for (Pedido pedido : pedidos) {
+            if (!pedido.isFinalizado() && pertenceAo(pedido, usuario)) {
+                throw new PedidoInvalidoException("Não é possível excluir a conta com pedidos em andamento");
+            }
+        }
+        usuarios.remove(usuario.getLogin());
+        salvarTudo();
+    }
+
     public Usuario autenticar(String login, String senha) throws DadoInvalidoException {
         if (login == null || senha == null){
             throw new DadoInvalidoException("Login e senha são obrigatórios");
