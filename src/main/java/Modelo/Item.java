@@ -78,6 +78,22 @@ public class Item implements Serializable {
         this.pratoDoDia = pratoDoDia;
     }
 
+    public void atualizar(String nome, String descricao, double preco) throws DadoInvalidoException {
+        String nomeAnterior = this.nome;
+        String descricaoAnterior = this.descricao;
+        double precoAnterior = this.preco;
+        try {
+            setNome(nome);
+            setDescricao(descricao);
+            setPreco(preco);
+        } catch (DadoInvalidoException e) {
+            this.nome = nomeAnterior;
+            this.descricao = descricaoAnterior;
+            this.preco = precoAnterior;
+            throw e;
+        }
+    }
+
     @Override
     public String toString(){
         return nome + " R$" + String.format("%.2f", preco);
