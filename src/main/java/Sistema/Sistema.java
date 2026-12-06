@@ -44,6 +44,11 @@ public class Sistema {
         return pedido;
     }
 
+    public Pedido realizarPedido(Cliente cliente, Restaurante restaurante, List<ItemPedido> itens)
+            throws PedidoInvalidoException, SaldoInsuficienteException, DadoInvalidoException {
+        return realizarPedido(cliente, restaurante, itens, null);
+    }
+
     public List<Pedido> listarPedidos(Usuario usuario) throws DadoInvalidoException {
         if (usuario == null){
             throw new DadoInvalidoException("Usuário é obrigatório");
