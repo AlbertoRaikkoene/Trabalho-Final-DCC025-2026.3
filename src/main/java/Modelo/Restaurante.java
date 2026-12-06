@@ -51,7 +51,11 @@ public class Restaurante extends Usuario implements Avaliavel{
             throw new DadoInvalidoException("Limite de pedidos deve ser maior que zero");
         }
 
-        this.cnpj = cnpj;
+        if (!ValidadorDocumentos.validarCNPJ(cnpj)){
+            throw new DadoInvalidoException("CNPJ inválido");
+        }
+
+        this.cnpj = ValidadorDocumentos.somenteDigitos(cnpj);
         this.endereco = endereco;
         this.tipoComida = tipoComida.trim();
         this.aberto = aberto;

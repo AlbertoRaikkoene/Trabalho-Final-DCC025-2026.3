@@ -32,9 +32,12 @@ public class Motoboy extends Usuario implements Avaliavel{
         return "Motoboy";
     }
 
-    public Motoboy(String nome, String login, String email, String senha, String cpf){
+    public Motoboy(String nome, String login, String email, String senha, String cpf) throws DadoInvalidoException {
         super(nome, login, email, senha);
-        this.cpf = cpf;
+        if (!ValidadorDocumentos.validarCPF(cpf)){
+            throw new DadoInvalidoException("CPF inválido");
+        }
+        this.cpf = ValidadorDocumentos.somenteDigitos(cpf);
     }
 
     public void definirPreferencias(double valorMinimoFrete, int volumeMaximo)throws DadoInvalidoException{

@@ -14,9 +14,12 @@ public class Cliente extends Usuario{
     private Endereco endereco;
     private final List<Transacao> transacoes = new ArrayList<Transacao>();
 
-    public Cliente(String nome, String login, String email, String senha, String cpf, Endereco endereco){
+    public Cliente(String nome, String login, String email, String senha, String cpf, Endereco endereco) throws DadoInvalidoException {
         super(nome, login, email, senha);
-        this.cpf = cpf;
+        if(!ValidadorDocumentos.validarCPF(cpf)){
+            throw new DadoInvalidoException("CPF inválido");
+        }
+        this.cpf = ValidadorDocumentos.somenteDigitos(cpf);
         this.endereco = endereco;
     }
 
