@@ -2,11 +2,14 @@ package Modelo;
 
 import Excecoes.DadoInvalidoException;
 
+import java.time.LocalDateTime;
+
 public class Entrega {
     private final String codigoEntrega;
     private double gorjeta;
     private final Motoboy motoboy;
     private boolean gorjetaRegistrada;
+    private LocalDateTime dataConclusao;
 
     public Entrega(String codigoEntrega, double gorjeta, Motoboy motoboy)throws DadoInvalidoException{
         if (codigoEntrega == null || codigoEntrega.isBlank()){
@@ -34,8 +37,13 @@ public class Entrega {
         this.gorjetaRegistrada = true;
     }
 
+    public void registrarConclusao(LocalDateTime data){
+        this.dataConclusao = data;
+    }
+
     public String getCodigoEntrega(){return codigoEntrega;}
     public double getGorjeta(){return gorjeta;}
     public Motoboy getMotoboy(){return motoboy;}
     public boolean isGorjetaRegistrada(){return gorjetaRegistrada;}
+    public LocalDateTime getDataConclusao() {return dataConclusao;}
 }

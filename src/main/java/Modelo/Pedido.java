@@ -128,6 +128,7 @@ public class Pedido {
         }
         validarSituacao(SituacaoPedido.ENTREGUE);
         restaurante.finalizarPedido(this);
+        entrega.registrarConclusao(LocalDateTime.now());
         situacao = SituacaoPedido.ENTREGUE;
     }
 
