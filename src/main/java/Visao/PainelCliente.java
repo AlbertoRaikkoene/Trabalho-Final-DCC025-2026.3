@@ -186,6 +186,30 @@ public class PainelCliente extends JPanel {
         }
 
         try {
+            Pedido previa = new Pedido(0, cliente, r, itens, cupomEscolhido);
+
+            String resumo = String.format(
+                    "Resumo do Pedido - %s\n\n" +
+                            "Subtotal: R$ %.2f\n" +
+                            "Desconto: - R$ %.2f\n" +
+                            "Frete: + R$ %.2f\n" +
+                            "----------------------------\n" +
+                            "TOTAL: R$ %.2f\n\n" +
+                            "Deseja confirmar o pedido?",
+                    r.getNome(),
+                    previa.getSubtotal(),
+                    previa.getValorDesconto(),
+                    previa.getValorFrete(),
+                    previa.getValorTotal()
+            );
+
+            int opcao = JOptionPane.showConfirmDialog(
+                    this, resumo, "Confirmar Pedido", JOptionPane.YES_NO_OPTION
+            );
+            if (opcao != JOptionPane.YES_OPTION) {
+                return;
+            }
+
             Pedido p = sistema.realizarPedido(cliente, r, itens, cupomEscolhido);
             modelCarrinho.clear();
             txtCupom.setText("");
