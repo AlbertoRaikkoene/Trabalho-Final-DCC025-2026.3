@@ -12,6 +12,7 @@ import Excecoes.DadoInvalidoException;
 import Excecoes.PedidoInvalidoException;
 import Excecoes.SituacaoInvalidaException;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -77,11 +78,13 @@ public class Motoboy extends Usuario implements Avaliavel{
         return entrega;
     }
 
-    public double calcularGanhos(){
+    public double calcularGanhos(LocalDateTime dia){
         double total = 0.0;
         for (Pedido p : entregas){
-            if (p.getSituacao() == SituacaoPedido.ENTREGUE){
-                total += p.getValorFrete() + p.getEntrega().getGorjeta();
+            Entrega e = p.getEntrega();
+            if (p.getSituacao() == SituacaoPedido.ENTREGUE
+                    && e.getDataConclusao().toLocalDate().equals(dia)) {
+                total += p.getValorFrete() + e.getGorjeta();
             }
         }
         return total;

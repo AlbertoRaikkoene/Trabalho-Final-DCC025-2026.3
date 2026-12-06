@@ -6,6 +6,7 @@ import Sistema.Sistema;
 
 import javax.swing.*;
 import java.awt.*;
+import java.time.LocalDateTime;
 
 public class PainelMotoboy extends JPanel {
 
@@ -152,7 +153,7 @@ public class PainelMotoboy extends JPanel {
 
     public void atualizarTela() {
         lblInfo.setText("Nota: " + String.format("%.1f", motoboy.getMediaAvaliacoes())
-                + " | Ganhos: R$" + String.format("%.2f", motoboy.calcularGanhos()) + " | ");
+                + " | Ganhos hoje: R$" + String.format("%.2f", motoboy.calcularGanhos(LocalDateTime.now())) + " | ");
 
         modelDisponiveis.clear();
         for (Pedido p : sistema.listarPedidosDisponiveisEntrega()) {
