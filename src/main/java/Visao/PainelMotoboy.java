@@ -46,6 +46,9 @@ public class PainelMotoboy extends JPanel {
         topo.add(lblInfo);
         topo.add(chkDisponivel);
         topo.add(btnPrefs);
+        JButton btnConta = new JButton("Minha Conta");
+        btnConta.addActionListener(e -> frame.abrirDialogoConta(motoboy));
+        topo.add(btnConta);
         topo.add(btnSair);
         add(topo, BorderLayout.NORTH);
 

@@ -39,6 +39,9 @@ public class PainelRestaurante extends JPanel {
             restaurante.setAberto(chkAberto.isSelected());
             sistema.salvarTudo();
         });
+        JButton btnConta = new JButton("Minha Conta");
+        btnConta.addActionListener(e -> frame.abrirDialogoConta(restaurante));
+        topo.add(btnConta);
         JButton btnSair = new JButton("Sair");
         btnSair.addActionListener(e -> frame.mostrarLogin());
 

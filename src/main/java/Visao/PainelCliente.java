@@ -47,6 +47,9 @@ public class PainelCliente extends JPanel {
         topo.add(new JLabel("Cliente: " + cliente.getNome() + " | "));
         topo.add(lblSaldo);
         topo.add(btnRecarregar);
+        JButton btnConta = new JButton("Minha Conta");
+        btnConta.addActionListener(e -> frame.abrirDialogoConta(cliente));
+        topo.add(btnConta);
         topo.add(btnSair);
         add(topo, BorderLayout.NORTH);
 
