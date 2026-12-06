@@ -159,6 +159,21 @@ public class Pedido {
         return alvo == restaurante || (entrega != null && alvo == entrega.getMotoboy());
     }
 
+    public void registrarGorjeta(double valor)
+            throws PedidoInvalidoException, DadoInvalidoException, SaldoInsuficienteException {
+        if (situacao != SituacaoPedido.ENTREGUE){
+            throw new PedidoInvalidoException("Só é possível dar gorjeta ao fim do pedido");
+        }
+        if (entrega.isGorjetaRegistrada()){
+            throw new PedidoInvalidoException("A gorjeta desse pedido já foi paga");
+        }
+        if (valor <= 0){
+            throw new DadoInvalidoException("Valor deve ser maior que 0");
+        }
+        cliente.pagarGorjeta(valor);
+        entrega.registrarGorjeta(valor);
+    }
+
     public double getValorFrete() {return valorFrete;}
     public int getCodigo() {return codigo;}
     public Cliente getCliente() {return cliente;}

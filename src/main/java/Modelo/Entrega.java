@@ -6,6 +6,7 @@ public class Entrega {
     private final String codigoEntrega;
     private double gorjeta;
     private final Motoboy motoboy;
+    private boolean gorjetaRegistrada;
 
     public Entrega(String codigoEntrega, double gorjeta, Motoboy motoboy)throws DadoInvalidoException{
         if (codigoEntrega == null || codigoEntrega.isBlank()){
@@ -25,8 +26,16 @@ public class Entrega {
     public boolean confirmaCodigoEntrega(String codigoInformado){
         return codigoInformado != null && codigoInformado.trim().equalsIgnoreCase(codigoEntrega);
     }
+    public void registrarGorjeta(double valor) throws DadoInvalidoException {
+        if (valor <= 0){
+            throw new DadoInvalidoException("Gorjeta deve ser maior que 0");
+        }
+        this.gorjeta = valor;
+        this.gorjetaRegistrada = true;
+    }
 
     public String getCodigoEntrega(){return codigoEntrega;}
     public double getGorjeta(){return gorjeta;}
     public Motoboy getMotoboy(){return motoboy;}
+    public boolean isGorjetaRegistrada(){return gorjetaRegistrada;}
 }
