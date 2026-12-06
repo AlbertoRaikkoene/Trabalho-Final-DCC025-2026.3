@@ -41,8 +41,16 @@ public class Cliente extends Usuario{
         return saldo >= valor;
     }
 
-    public void debitar(double valor) throws SaldoInsuficienteException, DadoInvalidoException{
-        Transacao t = new Transacao(TipoTransacao.DEBITO_PEDIDO, valor, LocalDateTime.now());
+    public void debitar(double valor) throws SaldoInsuficienteException, DadoInvalidoException {
+        debitar(TipoTransacao.DEBITO_PEDIDO, valor);
+    }
+
+    public void pagarGorjeta(double valor) throws SaldoInsuficienteException, DadoInvalidoException {
+        debitar(TipoTransacao.GORJETA, valor);
+    }
+
+    private void debitar(TipoTransacao tipo, double valor) throws SaldoInsuficienteException, DadoInvalidoException{
+        Transacao t = new Transacao(tipo, valor, LocalDateTime.now());
         if (!saldoDisponivel(valor)){
             throw new SaldoInsuficienteException("Saldo inferior à operação");
         }
