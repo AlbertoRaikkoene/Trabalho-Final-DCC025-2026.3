@@ -1,5 +1,13 @@
 package Modelo;
+/*
+Nomes:
+1. Alberto Raikkoene Briguenti de Sá
+2. Caio Silva de Oliveira
 
+Matrículas:
+1. 202565122a
+2. 202565132ab
+ */
 public final class ValidadorDocumentos {
 
     private static final int[] PESOS_CPF_1  = {10, 9, 8, 7, 6, 5, 4, 3, 2};
