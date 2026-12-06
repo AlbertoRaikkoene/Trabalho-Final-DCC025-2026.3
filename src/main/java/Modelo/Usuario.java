@@ -63,6 +63,19 @@ public abstract class Usuario implements Serializable {
         return valor;
     }
 
+    public void setNome(String nome) throws DadoInvalidoException {
+        this.nome = validarNome(nome);
+    }
+
+    public void setEmail(String email) throws DadoInvalidoException {
+        this.email = validarObrigatorio(email, "Email");
+    }
+
+    public void setSenha(String senha) throws DadoInvalidoException {
+        this.senha = validarObrigatorio(senha, "Senha");
+    }
+
+
     public int getID(){
         return ID;
     }
