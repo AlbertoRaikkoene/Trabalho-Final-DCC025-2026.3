@@ -11,6 +11,10 @@ import java.util.List;
 
 public class PainelCliente extends JPanel {
 
+    JButton btnGorjeta = new JButton("Dar Gorjeta");
+    JButton btnAvaliarRest = new JButton("Avaliar Restaurante");
+    JButton btnAvaliarMoto = new JButton("Avaliar Motoboy");
+
     private final Sistema sistema;
     private final TelaPrincipal frame;
     private final Cliente cliente;
@@ -77,7 +81,7 @@ public class PainelCliente extends JPanel {
     private JPanel criarAbaNovoPedido() {
         JPanel panel = new JPanel(new GridLayout(1, 3, 8, 8));
 
-        // Coluna 1: Restaurantes
+        //Restaurantes
         JPanel pRest = new JPanel(new BorderLayout());
         pRest.setBorder(BorderFactory.createTitledBorder("1. Restaurantes"));
         listRestaurantes.setCellRenderer((list, r, index, isSelected, cellHasFocus) -> {
@@ -94,7 +98,7 @@ public class PainelCliente extends JPanel {
         });
         pRest.add(new JScrollPane(listRestaurantes), BorderLayout.CENTER);
 
-        // Coluna 2: Cardápio
+        //Cardápio
         JPanel pCard = new JPanel(new BorderLayout());
         pCard.setBorder(BorderFactory.createTitledBorder("2. Cardápio"));
         listCardapio.setCellRenderer((list, item, index, isSelected, cellHasFocus) -> {
@@ -121,7 +125,7 @@ public class PainelCliente extends JPanel {
         pCard.add(new JScrollPane(listCardapio), BorderLayout.CENTER);
         pCard.add(btnAddItem, BorderLayout.SOUTH);
 
-        // Coluna 3: Carrinho e Fechamento
+        //Carrinho e Fechamento
         JPanel pCarr = new JPanel(new BorderLayout());
         pCarr.setBorder(BorderFactory.createTitledBorder("3. Carrinho"));
         listCarrinho.setCellRenderer((list, ip, index, isSelected, cellHasFocus) -> {
@@ -193,6 +197,22 @@ public class PainelCliente extends JPanel {
     }
 
     private JPanel criarAbaMeusPedidos() {
+
+        JButton btnAtualizar = new JButton("Atualizar");
+
+        btnGorjeta.setEnabled(false);
+        btnAvaliarRest.setEnabled(false);
+        btnAvaliarMoto.setEnabled(false);
+
+        listPedidos.addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting()) {
+                Pedido selecionado = listPedidos.getSelectedValue();
+                boolean entregue = selecionado != null && selecionado.getSituacao() == SituacaoPedido.ENTREGUE;
+                btnGorjeta.setEnabled(entregue);
+                btnAvaliarRest.setEnabled(entregue);
+                btnAvaliarMoto.setEnabled(entregue);
+            }
+        });
         JPanel panel = new JPanel(new BorderLayout(6, 6));
         listPedidos.setCellRenderer((list, p, index, isSelected, cellHasFocus) -> {
             String codEntrega = (p.getEntrega() != null) ? " | Cód. Entrega: " + p.getEntrega().getCodigoEntrega() : "";
@@ -204,10 +224,6 @@ public class PainelCliente extends JPanel {
         });
 
         JPanel botoes = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        JButton btnAtualizar = new JButton("Atualizar");
-        JButton btnGorjeta = new JButton("Dar Gorjeta");
-        JButton btnAvaliarRest = new JButton("Avaliar Restaurante");
-        JButton btnAvaliarMoto = new JButton("Avaliar Motoboy");
 
         btnAtualizar.addActionListener(e -> atualizarTela());
 
@@ -297,5 +313,8 @@ public class PainelCliente extends JPanel {
         for (Transacao t : cliente.getTransacoes()) {
             modelExtrato.addElement(t);
         }
+        btnGorjeta.setEnabled(false);
+        btnAvaliarRest.setEnabled(false);
+        btnAvaliarMoto.setEnabled(false);
     }
 }
