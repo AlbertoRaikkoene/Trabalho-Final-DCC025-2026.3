@@ -141,8 +141,27 @@ public class PainelRestaurante extends JPanel {
                 frame.exibirErro(ex);
             }
         });
+
+        JButton btnRemoverSecao = new JButton("Remover Seção");
+        btnRemoverSecao.addActionListener(e -> {
+            Secao s = listSecoes.getSelectedValue();
+            if (s == null) return;
+            try {
+                restaurante.removerSecao(s);
+                sistema.salvarTudo();
+                atualizarTela();
+                carregarItensSecao(null);
+            } catch (RUFoodException ex) {
+                frame.exibirErro(ex);
+            }
+        });
+
+        JPanel bSec = new JPanel(new GridLayout(1, 2, 4, 4));
+        bSec.add(btnNovaSecao);
+        bSec.add(btnRemoverSecao);
+
         pSec.add(new JScrollPane(listSecoes), BorderLayout.CENTER);
-        pSec.add(btnNovaSecao, BorderLayout.SOUTH);
+        pSec.add(bSec, BorderLayout.SOUTH);
 
         // Direita: Itens da seção selecionada
         JPanel pItens = new JPanel(new BorderLayout());
@@ -157,6 +176,8 @@ public class PainelRestaurante extends JPanel {
 
         JPanel bItens = new JPanel(new FlowLayout(FlowLayout.LEFT));
         JButton btnNovoItem = new JButton("+ Item");
+        JButton btnEditarItem = new JButton("Editar Item");
+        JButton btnRemoverItem = new JButton("Remover Item");
         JButton btnToggleDisp = new JButton("Alternar Disp.");
         JButton btnToggleDia = new JButton("Prato do Dia");
 
@@ -190,6 +211,44 @@ public class PainelRestaurante extends JPanel {
             }
         });
 
+        btnEditarItem.addActionListener(e -> {
+            Item it = listItens.getSelectedValue();
+            if (it == null) return;
+            JTextField txtNome = new JTextField(it.getNome());
+            JTextField txtDesc = new JTextField(it.getDescricao());
+            JTextField txtPreco = new JTextField(String.valueOf(it.getPreco()));
+            JPanel form = new JPanel(new GridLayout(0, 2, 4, 4));
+            form.add(new JLabel("Nome:")); form.add(txtNome);
+            form.add(new JLabel("Descrição:")); form.add(txtDesc);
+            form.add(new JLabel("Preço (R$):")); form.add(txtPreco);
+
+            if (JOptionPane.showConfirmDialog(this, form, "Editar Item", JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
+                try {
+                    double preco = Double.parseDouble(txtPreco.getText().replace(",", "."));
+                    it.atualizar(txtNome.getText(), txtDesc.getText(), preco);
+                    sistema.salvarTudo();
+                    carregarItensSecao(listSecoes.getSelectedValue());
+                } catch (NumberFormatException ex) {
+                    frame.exibirErro(new Exception("Preço inválido."));
+                } catch (RUFoodException ex) {
+                    frame.exibirErro(ex);
+                }
+            }
+        });
+
+        btnRemoverItem.addActionListener(e -> {
+            Secao s = listSecoes.getSelectedValue();
+            Item it = listItens.getSelectedValue();
+            if (s == null || it == null) return;
+            try {
+                s.removerItem(it);
+                sistema.salvarTudo();
+                carregarItensSecao(s);
+            } catch (RUFoodException ex) {
+                frame.exibirErro(ex);
+            }
+        });
+
         btnToggleDisp.addActionListener(e -> {
             Item it = listItens.getSelectedValue();
             if (it == null) return;
@@ -207,6 +266,8 @@ public class PainelRestaurante extends JPanel {
         });
 
         bItens.add(btnNovoItem);
+        bItens.add(btnEditarItem);
+        bItens.add(btnRemoverItem);
         bItens.add(btnToggleDisp);
         bItens.add(btnToggleDia);
 
